@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy birthday, Pallavi!</title>
+<meta name="claude:search" content="A birthday greeting game for Pallavi. Pop balloons, answer a quiz, open a gift box and scratch a card to reach a cake, then tap each candle to blow it out and reveal a birthday wish with confetti. A digital birthday card for phones.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe8ff;--ink:#23215c;--cake:#ff7aa2;--icing:#fff6e8;--flame:#ffb31a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b45;--ink:#f4f1ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1b45;--ink:#f4f1ff;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+h1{font-size:clamp(2.6rem,13vw,4.5rem);line-height:1.05;margin:0 20px 40px}
+.candles{display:flex;gap:28px;justify-content:center}
+button{font:inherit;cursor:pointer}
+.c{background:none;border:0;padding:0;width:44px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.f{width:22px;height:32px;background:var(--flame);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:f .5s infinite alternate}
+.s{width:12px;height:56px;margin-top:4px;border-radius:4px;background:repeating-linear-gradient(45deg,#5b6cff 0 6px,#fff 6px 12px)}
+.out .f{visibility:hidden}
+@keyframes f{to{transform:scale(.85,1.1) rotate(4deg)}}
+.cake{width:min(280px,80vw);height:130px;background:var(--cake);border-radius:18px 18px 8px 8px;position:relative;overflow:hidden}
+.cake:before{content:"";position:absolute;inset:0 0 auto;height:44px;background:radial-gradient(circle at 50% 100%,var(--icing) 18px,transparent 19px) 0 18px/35px 26px repeat-x,linear-gradient(var(--icing) 70%,transparent 0)}
+p{font-size:1.25rem;line-height:1.5;max-width:20em;margin:28px 24px;min-height:6em}
+#again{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 24px;visibility:hidden}
+i{position:fixed;top:-20px;width:10px;height:16px;animation:d 3s linear forwards;pointer-events:none}
+@keyframes d{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.f{animation:none}i{display:none}}
+#game{position:fixed;inset:0;background:var(--bg);z-index:2;overflow:hidden;touch-action:manipulation}
+#game h2{font-size:1.8rem;margin:calc(env(safe-area-inset-top,0px) + 32px) 20px 8px}
+.b{position:absolute;bottom:-110px;width:72px;height:90px;border:0;border-radius:50%;animation:up linear forwards}
+@keyframes up{to{transform:translateY(calc(-100vh - 130px))}}
+#game.step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 20px}
+.step h2{margin:0!important}
+.o{width:min(300px,100%);padding:14px;border:2px solid var(--ink);border-radius:14px;background:none;color:var(--ink);font-size:1.1rem}
+.row{display:flex;gap:16px}
+.gift{font-size:4rem;background:none;border:0;padding:4px}
+.card{position:relative;width:280px;height:180px;background:var(--icing);color:#23215c;border-radius:16px;overflow:hidden;display:grid;place-items:center;box-sizing:border-box;padding:0 18px;font-size:1.4rem}
+canvas{position:absolute;inset:0;touch-action:none}
+body{background:var(--bg);color:var(--ink);overflow-y:auto!important;justify-content:safe center!important}
+</style>
+</head>
+<body>
+<div id="game"><h2>Pallavi, pop 10 balloons to unlock your surprise</h2><div id="score" aria-live="polite">0 of 10</div></div>
+<h1>Happy birthday, Pallavi!</h1>
+<div class="candles">
+<button class="c" aria-label="Blow out candle"><span class="f"></span><span class="s"></span></button>
+<button class="c" aria-label="Blow out candle"><span class="f"></span><span class="s"></span></button>
+<button class="c" aria-label="Blow out candle"><span class="f"></span><span class="s"></span></button>
+</div>
+<div class="cake"></div>
+<p id="msg" aria-live="polite">Make a wish, then tap each candle to blow it out.</p>
+<button id="again">Light them again</button>
+<script>
+const c=[...document.querySelectorAll('.c')],m=document.getElementById('msg'),a=document.getElementById('again'),start=m.textContent;
+c.forEach(b=>b.onclick=()=>{
+ b.classList.add('out');
+ if(!c.every(x=>x.classList.contains('out'))||a.style.visibility==='visible')return;
+ m.textContent='Dear Pallavi, of all the people I could have met, I’m so glad I got you. Thank you for the silly laughs, the long talks and for always being there. Wherever life takes us, I’ll be cheering for you. Happy birthday! 🫶';
+ a.style.visibility='visible';
+ for(let n=0;n<70;n++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4500)}
+});
+a.onclick=()=>{c.forEach(x=>x.classList.remove('out'));m.textContent=start;a.style.visibility='hidden'};
+const g=document.getElementById('game'),s=document.getElementById('score');let score=0;
+const t=setInterval(()=>{const b=document.createElement('button');b.className='b';b.setAttribute('aria-label','Pop balloon');b.style.cssText=`left:${Math.random()*(innerWidth-72)}px;background:hsl(${Math.random()*360} 80% 62%);animation-duration:${3+Math.random()*2}s`;
+b.onpointerdown=b.onclick=()=>{if(b.disabled||score>=10)return;b.disabled=true;b.remove();s.textContent=++score+' of 10';if(score===10){clearInterval(t);setTimeout(()=>quiz(0),500)}};
+b.onanimationend=()=>b.remove();g.append(b)},500);
+function step(title){g.className='step';g.innerHTML='';const h=document.createElement('h2');h.textContent=title;g.append(h)}
+function add(tag,cls,text,fn,parent=g){const e=document.createElement(tag);e.className=cls;e.textContent=text;e.onclick=fn||null;parent.append(e);return e}
+const Q=[['What is your biggest talent?',['Eating KFC 🍗','Waking up early (11am) ⏰','Bunking class 🎒']],['When are you giving me a KFC party?',['Today itself! 🎉','Next year','What party?']],['Who is beautiful?',['Me, Pallavi 👑','Someone else','Nobody here']]];
+function quiz(i){if(i===Q.length)return gifts();step(Q[i][0]);const list=Q[i][1].map((x,j)=>[x,j]).sort(()=>Math.random()-.5);list.forEach(([x,j])=>{let tries=0;const b=add('button','o',x,()=>{if(!j)return quiz(i+1);if(++tries>2){b.style.visibility='hidden';return}b.style.transform=`translateX(${(tries%2?1:-1)*45}%) rotate(${tries%2?6:-6}deg)`;b.textContent=['Nope, try again 😜','Catch me if you can 🏃'][tries-1]})})}
+function gifts(){step('Pallavi, choose a gift');const r=add('div','row','');['Pallavi, you make ordinary days feel special 💖','Laugh all the time, no crying this year! 😂💖','Stay this cute, stay this crazy. Happy birthday! 🌸'].forEach((x,i)=>add('button','gift','🎁',()=>scratch(x),r).setAttribute('aria-label','Gift '+(i+1)))}
+function scratch(prize){step('Scratch to see your gift');const card=add('div','card',prize),cv=add('canvas','','',null,card);cv.width=280;cv.height=180;const x=cv.getContext('2d');x.fillStyle='#8b8fb0';x.fillRect(0,0,280,180);x.globalCompositeOperation='destination-out';
+let done=false;const finish=()=>{if(done)return;done=true;cv.remove();add('button','o','See your cake',()=>g.remove())};
+cv.onpointerdown=cv.onpointermove=e=>{if(!e.buttons)return;const k=cv.getBoundingClientRect();x.beginPath();x.arc(e.clientX-k.left,e.clientY-k.top,24,0,7);x.fill()};
+cv.onpointerup=()=>{const d=x.getImageData(0,0,280,180).data;let n=0;for(let i=3;i<d.length;i+=4)if(!d[i])n++;if(n>280*180*.4)finish()};
+cv.tabIndex=0;cv.setAttribute('aria-label','Scratch card. Press Enter to reveal');cv.onkeydown=e=>{if(e.key==='Enter')finish()}}
+</script>
+</body>
+</html>
